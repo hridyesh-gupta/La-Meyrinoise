@@ -564,6 +564,12 @@ export default function Home() {
           </div>
           <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
             <p>&copy; 2024 La Meyrinoise. All rights reserved.</p>
+            <br />
+          <div className="flex flex-col md:flex-row justify-between items-center">
+             <span className="text-white-400 text-sm">
+                Developed and maintained with ❤️ by <strong><a href="https://ai.hridx.tech/" className="text-amber-400 underline underline-offset-4">HridxAI</a></strong>...
+            </span>
+          </div>
           </div>
         </div>
       </footer>
