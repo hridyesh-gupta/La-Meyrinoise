@@ -1,16 +1,11 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+// Next.js 16 ships its rules as a flat config, so FlatCompat is no longer needed.
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
   {
     rules: {
       // TypeScript 相关规则
@@ -22,6 +17,10 @@ const eslintConfig = [
       
       // React 相关规则
       "react-hooks/exhaustive-deps": "off",
+      // New in Next.js 16 (react-hooks 7): warn only, like the rest of this config.
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/purity": "warn",
+      "react-hooks/refs": "warn",
       "react/no-unescaped-entities": "off",
       "react/display-name": "off",
       "react/prop-types": "off",
@@ -46,6 +45,6 @@ const eslintConfig = [
       "no-useless-escape": "off",
     },
   },
-];
+]);
 
 export default eslintConfig;
