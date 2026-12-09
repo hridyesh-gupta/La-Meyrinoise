@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   // 禁用 Next.js 热重载，由 nodemon 处理重编译
   reactStrictMode: false,
+  // Next.js 16 builds with Turbopack by default. The webpack block below only
+  // tweaks file watching in webpack dev mode, so Turbopack needs no settings.
+  turbopack: {},
   webpack: (config, { dev }) => {
     if (dev) {
       // 禁用 webpack 的热模块替换
